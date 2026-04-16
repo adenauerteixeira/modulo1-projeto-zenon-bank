@@ -18,8 +18,14 @@ public class Main {
         IO.println(t2);
         IO.println("---------------------------------------------------------------");
         var transactionIngestor = new TransactionIngestor();
-        List<Transaction> transactions = transactionIngestor.readOldSchool("data/PS_20174392719_1491204439457_log.csv");
-        IO.println(transactions.size());
+        List<Transaction> transactions = transactionIngestor.read("data/PS_20174392719_1491204439457_log.csv");
         transactions.stream().limit(10).forEach(System.out::println);
+        IO.println("Total de transações: " + transactions.size());
+
+        IO.println("---------------------------------------------------------------");
+
+        List<Transaction> transactionsBadData = transactionIngestor.read("data/paysim_with_bad_data.csv");
+        transactionsBadData.forEach(System.out::println);
+        IO.println("Total de transações: " + transactionsBadData.size());
     }
 }
