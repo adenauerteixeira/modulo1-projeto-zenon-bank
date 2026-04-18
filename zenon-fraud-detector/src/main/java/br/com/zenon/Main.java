@@ -56,5 +56,27 @@ public class Main {
         IO.println("Fraudes por tipo: ");
         fraudCountByType.forEach((TransactionType type, Long count) -> IO.println("- %s: %d".formatted(type, count)));
 
+        IO.println("---------------------------------------------------------------");
+
+        TransactionRepository transactionRepository;
+
+        transactionRepository= new TransactionListRepository (transactions);
+        String notFoundOriginName = "C123456";
+        transactionRepository.findByOriginName(notFoundOriginName)
+                .ifPresentOrElse(IO::println, () -> IO.println("Transacao nao encontrada para o cliente: " + notFoundOriginName));
+
+        String existingOriginName = "C1868032458";
+        long startTimeList = System.nanoTime();
+        transactionRepository.findByOriginName(existingOriginName)
+                .ifPresentOrElse (IO::println, () -> IO.println("Transacao nao encontrada para o cliente: " + existingOriginName));
+        long endTimeList = System.nanoTime();
+        IO.println("Tempo de busca - List (ms): " + (endTimeList - startTimeList) / 1_000_000.0);
+
+        transactionRepository= new TransactionMapRepository(transactions);
+        startTimeList = System.nanoTime();
+        transactionRepository.findByOriginName(existingOriginName)
+                .ifPresentOrElse (IO::println, () -> IO.println("Transacao nao encontrada para o cliente: " + existingOriginName));
+        endTimeList = System.nanoTime();
+        IO.println("Tempo de busca - Map (ms): " + (endTimeList - startTimeList) / 1_000_000.0);
     }
 }
